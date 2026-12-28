@@ -9,7 +9,8 @@ const LOCALES: { code: string; label: string }[] = [
   { code: 'en', label: 'English' },
 ];
 const currentLocale = Astro.currentLocale ?? 'zh';
-const pathname = Astro.url.pathname;
+// 404 页没有各语言版本，语言切换指向各语言首页
+const pathname = /^\/404(\/|\.html)?$/.test(Astro.url.pathname) ? '/' : Astro.url.pathname;
 const pathWithoutLocale = pathname.replace(/^\/(ja|en)\/?/, '/').replace(/^\/?$/, '').replace(/^\//, '');
 const localeEntries = LOCALES.map(({ code, label }) => ({
   code,

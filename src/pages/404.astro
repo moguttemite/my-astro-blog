@@ -1,0 +1,88 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+
+// 构建为 dist/404.html。Cloudflare Pages 只有在根目录存在该文件时，才会对不存在的路径返回 404 状态码；
+// 缺少时会按 SPA 处理，以 200 返回首页。整站共用这一页，因此同时显示三种语言。
+const messages = [
+  { lang: 'zh-CN', text: '页面不存在，可能已被移动或删除。', linkLabel: '返回首页', href: '/' },
+  { lang: 'ja', text: 'ページが見つかりません。移動または削除された可能性があります。', linkLabel: 'ホームへ戻る', href: '/ja/' },
+  { lang: 'en', text: 'Page not found. It may have been moved or deleted.', linkLabel: 'Back to home', href: '/' },
+];
+---
+
+<PageLayout title="404" description="Page not found">
+	<section class="not-found">
+		<h1 class="not-found-code">404</h1>
+		{messages.map(({ lang, text, linkLabel, href }) => (
+			<div class="not-found-card" lang={lang}>
+				<p class="not-found-text">{text}</p>
+				<a class="not-found-link" href={href}>{linkLabel}</a>
+			</div>
+		))}
+	</section>
+</PageLayout>
+
+<style>
+	.not-found {
+		max-width: 820px;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.not-found-code {
+		margin: 0 0 0.5rem 0;
+		font-size: 3rem;
+		line-height: 1.2;
+		text-align: center;
+		color: rgb(var(--black));
+	}
+	:root[data-theme="dark"] .not-found-code {
+		color: #e6edf3;
+	}
+
+	.not-found-card {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		background: white;
+		border-radius: 8px;
+		border: 1px solid rgb(var(--gray-light));
+		padding: 1.25rem 1.5rem;
+		box-shadow: 0 1px 3px rgba(var(--black), 5%);
+	}
+	:root[data-theme="dark"] .not-found-card {
+		background-color: #2f3232;
+		border: 1px solid rgba(255, 255, 255, 0.06);
+		box-shadow: none;
+	}
+
+	.not-found-text {
+		margin: 0;
+		line-height: 1.6;
+		color: rgb(var(--gray-dark));
+	}
+	:root[data-theme="dark"] .not-found-text {
+		color: #9da7b3;
+	}
+
+	.not-found-link {
+		flex-shrink: 0;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	:root[data-theme="dark"] .not-found-link {
+		color: #58a6ff;
+	}
+
+	@media (max-width: 720px) {
+		.not-found-card {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.5rem;
+			padding: 1.25rem;
+		}
+	}
+</style>
