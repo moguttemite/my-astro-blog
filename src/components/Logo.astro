@@ -1,10 +1,19 @@
 ---
+// 页头的艺术字：笔画像切割过的金属件，「頭」里亮着一格琥珀色。读屏软件读到的是旁边隐藏的文字。
 import { SITE_TITLE } from '../consts';
 
 interface Props { href?: string; }
 const { href = '/' } = Astro.props;
 ---
-<a href={href} class="logo" lang="zh-Hant">{SITE_TITLE}</a>
+<a href={href} class="logo">
+	<span class="sr-only" lang="zh-Hant">{SITE_TITLE}</span>
+	<svg viewBox="0 0 310 100" aria-hidden="true">
+		<g fill="currentColor"><path d="M15 8.0H92L87 20.0H10Z"/><path d="M21 44.0H86L81 56.0H16Z"/><path d="M9 81.0H98L93 93.0H4Z"/><path d="M45 14H57V87H45Z"/></g>
+		<g transform="translate(105 0)" fill="currentColor"><path d="M9 28.0H98L93 40.0H4Z"/><path d="M45 6L57 3V46L74 68L98 84L90 94L66 78L51 58L36 78L12 94L4 84L28 68L45 46Z"/></g>
+		<g transform="translate(210 0)" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter"><path d="M13 28H36L40 32V52H13L9 48V28Z M16 60L20 74M35 60L30 74M75 14L71 26 M56 27H88L93 32V73H56Z M56 42.5H93M56 57.5H93 M67 74L54 92M82 74L96 92"/></g>
+		<g transform="translate(210 0)" fill="currentColor"><path d="M7 9.25H46L43 16.75H4Z"/><path d="M5 80.25H48L45 87.75H2Z"/><path d="M54 7.25H98L95 14.75H51Z"/></g><path d="M269.5 46H299.5V54H269.5Z" class="light"/>
+	</svg>
+</a>
 
 <style>
 	.logo {
@@ -12,11 +21,13 @@ const { href = '/' } = Astro.props;
 		align-items: center;
 		min-height: 44px;
 		color: var(--text);
-		font-family: var(--font-name);
-		font-size: 1.25rem;
-		font-weight: 700;
-		letter-spacing: 0.02em;
-		white-space: nowrap;
-		text-decoration: none;
+	}
+	svg {
+		display: block;
+		width: auto;
+		height: 1.875rem;
+	}
+	.light {
+		fill: var(--accent);
 	}
 </style>
