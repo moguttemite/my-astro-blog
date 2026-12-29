@@ -1,14 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg">
-  <!-- 16px 用单独对齐像素的版本，更大的尺寸用标准图标 -->
-  <style>#small{display:none}@media (max-width:20px){#large{display:none}#small{display:inline}}</style>
-  <svg id="large" width="100%" height="100%" viewBox="0 0 32 32">
-    <rect x=".5" y=".5" width="31" height="31" rx="6" fill="#0F1C1F" stroke="#5FC6C4"/>
-    <path d="M5 9H27M10 9V16A6 6 0 0 0 16 22H21" fill="none" stroke="#E3ECEB" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="23" cy="22" r="4.4" fill="#FF9A5C"/>
-  </svg>
-  <svg id="small" width="100%" height="100%" viewBox="0 0 16 16">
-    <rect x=".5" y=".5" width="15" height="15" rx="3" fill="#0F1C1F" stroke="#5FC6C4"/>
-    <path d="M3 5H13M5 5V8A3 3 0 0 0 8 11H9" fill="none" stroke="#E3ECEB" stroke-width="2"/>
-    <circle cx="11" cy="11" r="2.5" fill="#FF9A5C"/>
-  </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <rect width="16" height="16" rx="2" fill="#15171A"/>
+  <path fill="#E6E7E8" d="M2 2h3v2H4v8h1v2H2zM14 2h-3v2h1v8h-1v2h3z"/>
+  <rect x="6" y="6" width="4" height="4" fill="#FF6B57"/>
 </svg>

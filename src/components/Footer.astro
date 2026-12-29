@@ -1,14 +1,14 @@
 ---
 import LogoMark from './LogoMark.astro';
-import { SITE_TITLE } from '../consts';
+import { OWNER_NAME, SITE_TITLE } from '../consts';
 
 const year = new Date().getFullYear();
 ---
 
 <footer>
 	<div class="inner">
-		<span class="brand"><LogoMark size={24} />{SITE_TITLE}</span>
-		<span>&copy; {year} Wang Wei</span>
+		<span class="brand"><LogoMark size={20} />{SITE_TITLE}</span>
+		<span>&copy; {year} {OWNER_NAME}</span>
 	</div>
 </footer>
 

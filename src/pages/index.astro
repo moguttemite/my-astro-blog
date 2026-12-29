@@ -1,85 +1,181 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import { SITE_SUBTITLE, SITE_TAGLINE } from '../consts';
+import HeroArt from '../components/HeroArt.astro';
+import { OWNER_NAME, SITE_SUBTITLE, SITE_TAGLINE } from '../consts';
 
-const siteNotes = [
-	{ label: '条件', text: '一个人维护，更新不频繁。' },
-	{ label: '取舍', text: '用静态页面，不再放文章。' },
-	{ label: '目标', text: '很久不更新，也完整可读。' },
+// 只放本人确认过、可以公开的真实项目。
+const works = [
+	{
+		name: '这个网站',
+		summary: '从博客改成作品集，只留下需要的页面。',
+		problem: '网站不再放文章，只剩几个页面。要不要连技术栈一起换掉？',
+		options: [
+			{ name: '继续用 Astro 静态站', reason: '适合展示型网站，一个人也能维护。', chosen: true },
+			{ name: '换成别的框架', reason: '要重新搭建，访客却看不出区别。', chosen: false },
+		],
+		status: '已上线，内容还在补充。',
+	},
 ];
 ---
 
 <PageLayout>
 	<div class="hero">
-		<div>
-			<div class="surface-line"></div>
+		<div class="copy">
+			<h1>{OWNER_NAME}</h1>
 			<p class="subtitle">{SITE_SUBTITLE}</p>
-			<h1>{SITE_TAGLINE.map((line) => <span class="line">{line}</span>)}</h1>
+			<p class="tagline">{SITE_TAGLINE}</p>
+			<a class="button" href="#works">看作品</a>
 		</div>
-
-		<section class="card notes" aria-labelledby="site-notes">
-			<h2 id="site-notes">从这座网站开始</h2>
-			<dl>
-				{siteNotes.map(({ label, text }) => (
-					<div class="note">
-						<dt>{label}</dt>
-						<dd>{text}</dd>
-					</div>
-				))}
-			</dl>
-		</section>
+		<div class="art"><HeroArt /></div>
 	</div>
+
+	<section id="works" aria-labelledby="works-title">
+		<h2 id="works-title">精选作品</h2>
+		{works.map((work) => (
+			<article class="card work">
+				<div>
+					<h3>{work.name}</h3>
+					<p class="summary">{work.summary}</p>
+					<p class="status">现状：{work.status}</p>
+				</div>
+				<div>
+					<h4>问题</h4>
+					<p>{work.problem}</p>
+					<h4>选择</h4>
+					<ul>
+						{work.options.map(({ name, reason, chosen }) => (
+							<li class:list={{ chosen }}>
+								<span class="option">{name}<span class="tag">{chosen ? '采用' : '没有采用'}</span></span>
+								<span class="reason">{reason}</span>
+							</li>
+						))}
+					</ul>
+				</div>
+			</article>
+		))}
+	</section>
 </PageLayout>
 
 <style>
 	.hero {
 		display: grid;
-		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 		align-items: center;
-		gap: 4rem;
+		gap: 2rem;
+	}
+	.art {
+		height: 26rem;
+		overflow: hidden;
 	}
 	.subtitle {
-		margin: 1.5rem 0 0.75rem;
-		color: var(--accent);
+		margin: 0.5rem 0 0;
+		color: var(--muted);
 		font-size: 1rem;
-		font-weight: 600;
-		line-height: 1.6;
 	}
-	.line {
-		display: block;
-	}
-	.notes {
-		padding: 1.75rem 2rem;
-	}
-	.notes h2 {
-		margin-bottom: 1rem;
-	}
-	.note {
-		display: flex;
-		gap: 1.25rem;
-		padding: 0.875rem 0;
-		border-top: 1px solid var(--border);
-	}
-	.note:last-child {
-		padding-bottom: 0;
-	}
-	dt {
-		flex: none;
-		color: var(--accent);
-		font-weight: 600;
-	}
-	dd {
-		margin: 0;
+	.tagline {
+		margin: 1.5rem 0 1.75rem;
+		font-size: 1.625rem;
+		font-weight: 700;
+		line-height: 1.4;
 	}
 
-	@media (max-width: 900px) {
-		.hero {
-			grid-template-columns: minmax(0, 1fr);
-			gap: 2.5rem;
-		}
+	#works {
+		margin-top: 3.5rem;
+		scroll-margin-top: 1.5rem;
 	}
+	.work {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: 2rem;
+		margin-top: 1rem;
+		padding: 2rem;
+	}
+	h3 {
+		font-size: 1.5rem;
+		font-weight: 700;
+		line-height: 1.4;
+	}
+	.summary {
+		margin: 0.5rem 0 1rem;
+	}
+	.status,
+	.reason {
+		color: var(--muted);
+		font-size: 0.9375rem;
+	}
+	h4 {
+		color: var(--muted);
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+	ul {
+		list-style: none;
+		margin: 0.5rem 0 0;
+		padding: 0;
+	}
+	h4:not(:first-child) {
+		margin-top: 1.25rem;
+	}
+	/* 每个选项前是一枚方块：采用的是红色实心，没采用的只有边框 */
+	li {
+		position: relative;
+		padding: 0.75rem 0 0.75rem 2rem;
+		border-top: 1px solid var(--border);
+	}
+	li::before {
+		content: '';
+		position: absolute;
+		left: 0.125rem;
+		top: 1.3rem;
+		box-sizing: border-box;
+		width: 0.875rem;
+		height: 0.875rem;
+		border: 2px solid var(--control-border);
+	}
+	li.chosen::before {
+		border: 0.4375rem solid var(--accent);
+	}
+	li:last-child {
+		padding-bottom: 0;
+	}
+	.option {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0 1rem;
+		font-weight: 600;
+	}
+	.tag {
+		color: var(--muted);
+		font-size: 0.9375rem;
+	}
+	.chosen .tag {
+		color: var(--accent);
+	}
+	.reason {
+		display: block;
+	}
+
 	@media (max-width: 720px) {
-		.notes {
+		.hero,
+		.work {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.5rem;
+		}
+		.tagline {
+			margin: 0.75rem 0 1.25rem;
+			font-size: 1.375rem;
+		}
+		/* 图片铺满屏幕宽度，约占 28% 屏高 */
+		.art {
+			height: 28vh;
+			min-height: 10rem;
+			margin: 0 -1rem;
+		}
+		#works {
+			margin-top: 2rem;
+		}
+		.work {
 			padding: 1.25rem;
 		}
 	}

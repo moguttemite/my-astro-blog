@@ -1,36 +1,20 @@
 @import "tailwindcss";
 
-/* 语义颜色。组件只使用这些变量，不写死色值；深浅两套随系统切换。 */
+/* 语义颜色。组件只使用这些变量，不写死色值。这套设计只有深色，不随系统切换。 */
 :root {
-	color-scheme: light;
-	--bg: #f3f6f5;
-	--card: #ffffff;
-	--chrome: #e3ebea; /* 页头、页脚 */
-	--text: #16292b;
-	--muted: #4c6163;
-	--accent: #0b6870; /* 链接、按钮、焦点 */
-	--on-accent: #ffffff;
-	--point: #b84a14; /* 只用于图形里的橙色点，不用于文字 */
-	--border: #c5d2d1; /* 装饰边框 */
-	--control-border: #6f8587; /* 控件边框、页头页脚分隔线 */
+	color-scheme: dark;
+	--bg: #15171a;
+	--card: #22262b;
+	--chrome: #1b1e22; /* 页头、页脚 */
+	--text: #e6e7e8;
+	--muted: #a9aeb4;
+	--accent: #ff6b57; /* 红方块、链接、按钮、焦点 */
+	--on-accent: #15171a;
+	--border: #3e4247; /* 装饰边框 */
+	--control-border: #6f767e; /* 控件边框、页头页脚分隔线 */
 
 	/* 中文字体放在 system-ui 前面：日文系统的 system-ui 会让中文显示成日文字形 */
 	--font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-	:root {
-		color-scheme: dark;
-		--bg: #0f1c1f;
-		--card: #18292d;
-		--chrome: #22373c;
-		--text: #e3eceb;
-		--muted: #a3b6b7;
-		--accent: #5fc6c4;
-		--on-accent: #0f1c1f;
-		--point: #ff9a5c;
-		--border: #365056;
-		--control-border: #769195;
-	}
 }
 
 /* 让 Tailwind 工具类（如 bg-card、text-muted）使用同一套颜色 */
@@ -42,7 +26,6 @@
 	--color-muted: var(--muted);
 	--color-accent: var(--accent);
 	--color-on-accent: var(--on-accent);
-	--color-point: var(--point);
 	--color-border: var(--border);
 	--color-control-border: var(--control-border);
 }
@@ -61,7 +44,7 @@ body {
 h1 {
 	font-size: 3.125rem;
 	line-height: 1.22;
-	font-weight: 700;
+	font-weight: 800;
 }
 h2 {
 	font-size: 1.625rem;
@@ -79,18 +62,10 @@ a {
 	outline-offset: 3px;
 }
 
-/* 水面线：标题上方的短横线 */
-.surface-line {
-	width: 4rem;
-	height: 3px;
-	border-radius: 2px;
-	background: var(--accent);
-}
-
 .card {
 	background: var(--card);
 	border: 1px solid var(--border);
-	border-radius: 10px;
+	border-radius: 2px;
 }
 
 .button {
@@ -99,7 +74,7 @@ a {
 	justify-content: center;
 	min-height: 44px;
 	padding: 0 1.25rem;
-	border-radius: 8px;
+	border-radius: 2px;
 	background: var(--accent);
 	color: var(--on-accent);
 	font-size: 1rem;
@@ -129,12 +104,5 @@ a {
 		animation-duration: 0.01ms !important;
 		transition-duration: 0.01ms !important;
 		scroll-behavior: auto !important;
-	}
-}
-
-/* 强制颜色模式会去掉背景色，水面线改用系统文字色 */
-@media (forced-colors: active) {
-	.surface-line {
-		background: CanvasText;
 	}
 }
