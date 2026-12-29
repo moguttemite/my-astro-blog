@@ -13,7 +13,7 @@ const { title, description = SITE_DESCRIPTION } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // 分享图必须是绝对网址。图片内容改变时请换文件名，否则聊天软件会继续显示旧缓存。
-const ogImage = new URL('/og.png', Astro.site);
+const ogImage = new URL('/og.jpg', Astro.site);
 const ogImageAlt = `${SITE_TITLE}。${SITE_DESCRIPTION}`;
 ---
 <!-- Global Metadata -->
