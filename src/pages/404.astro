@@ -2,23 +2,16 @@
 import PageLayout from '../layouts/PageLayout.astro';
 
 // 构建为 dist/404.html。Cloudflare Pages 只有在根目录存在该文件时，才会对不存在的路径返回 404 状态码；
-// 缺少时会按 SPA 处理，以 200 返回首页。整站共用这一页，因此同时显示三种语言。
-const messages = [
-  { lang: 'zh-CN', text: '页面不存在，可能已被移动或删除。', linkLabel: '返回首页', href: '/' },
-  { lang: 'ja', text: 'ページが見つかりません。移動または削除された可能性があります。', linkLabel: 'ホームへ戻る', href: '/ja/' },
-  { lang: 'en', text: 'Page not found. It may have been moved or deleted.', linkLabel: 'Back to home', href: '/' },
-];
+// 缺少时会按 SPA 处理，以 200 返回首页。
 ---
 
-<PageLayout title="404" description="Page not found">
+<PageLayout title="404" description="页面不存在">
 	<section class="not-found">
 		<h1 class="not-found-code">404</h1>
-		{messages.map(({ lang, text, linkLabel, href }) => (
-			<div class="not-found-card" lang={lang}>
-				<p class="not-found-text">{text}</p>
-				<a class="not-found-link" href={href}>{linkLabel}</a>
-			</div>
-		))}
+		<div class="not-found-card">
+			<p class="not-found-text">页面不存在，可能已被移动或删除。</p>
+			<a class="not-found-link" href="/">返回首页</a>
+		</div>
 	</section>
 </PageLayout>
 
