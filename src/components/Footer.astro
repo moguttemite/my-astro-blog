@@ -6,18 +6,11 @@ const year = new Date().getFullYear();
 
 <footer>
 	<p>&copy; {year} {COPYRIGHT_NAME}</p>
-	<p>
-		首页插画中的人物为虚构角色。字体：<a href="/fonts/chiron-hei-hk-OFL.txt">Chiron Hei HK</a>、<a href="/fonts/noto-sans-sc-OFL.txt">Noto Sans SC</a>（OFL 1.1）
-	</p>
 </footer>
 
 <style>
 	footer {
 		padding: 1.5rem var(--gutter);
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: 0.25rem 2rem;
 		border-top: 1px solid var(--border);
 		color: var(--muted);
 		font-size: 0.9375rem;
@@ -25,8 +18,5 @@ const year = new Date().getFullYear();
 	}
 	p {
 		margin: 0;
-	}
-	a {
-		color: inherit;
 	}
 </style>
