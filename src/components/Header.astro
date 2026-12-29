@@ -1,67 +1,57 @@
 ---
 import Logo from './Logo.astro';
 
-const navItems = [{ href: '/about/', label: '关于' }];
+// 只放已有真实内容的页面，为空时不显示导航。
+// 规划中的入口：项目、架构、关于（/about/）。
+const navItems: { href: string; label: string }[] = [];
 ---
 
 <header>
 	<Logo href="/" />
-	<nav class="main-nav" aria-label="主导航">
-		{navItems.map(({ href, label }) => (
-			<a href={href} class="main-nav-link" aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
-		))}
-	</nav>
+	{navItems.length > 0 && (
+		<nav aria-label="主导航">
+			{navItems.map(({ href, label }) => (
+				<a href={href} class="nav-link" aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
+			))}
+		</nav>
+	)}
 </header>
 
 <style>
 	header {
-		min-height: 3.5rem;
-		padding: 0 1em;
+		box-sizing: border-box;
+		min-height: 4.5rem;
+		padding: 0 var(--gutter);
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		background: white;
-		border-bottom: 1px solid rgb(var(--gray-light));
+		justify-content: space-between;
+		gap: 0 1.5rem;
+		border-bottom: 1px solid var(--border);
 	}
-	:root[data-theme="dark"] header {
-		background: #2f3232; /* 与 body 同色 */
-		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-	}
-
-	/* 主导航 */
-	.main-nav {
+	nav {
 		display: flex;
-		align-items: center;
-		gap: 0.25rem;
-		margin-left: 1rem;
+		flex-wrap: wrap;
+		gap: 0 1.5rem;
 	}
-	.main-nav-link {
-		padding: 0.375rem 0.5rem;
-		font-size: 0.875rem;
-		white-space: nowrap;
-		color: rgb(var(--gray-dark));
+	.nav-link {
+		display: inline-flex;
+		align-items: center;
+		min-width: 44px;
+		min-height: 44px;
+		color: var(--text);
 		text-decoration: none;
-		border-radius: 6px;
 	}
-	.main-nav-link:hover {
-		background: rgb(var(--gray-light));
-		color: rgb(var(--black));
+	.nav-link:hover,
+	.nav-link[aria-current='page'] {
+		text-decoration: underline;
+		text-decoration-color: var(--accent);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.5em;
 	}
-	.main-nav-link[aria-current='page'] {
-		font-weight: 700;
-	}
-	:root[data-theme="dark"] .main-nav-link {
-		color: rgba(255, 255, 255, 0.7);
-	}
-	:root[data-theme="dark"] .main-nav-link:hover {
-		background: rgba(255, 255, 255, 0.08);
-	}
-	:root[data-theme="dark"] .main-nav-link[aria-current='page'] {
-		color: #e6e6e6;
-	}
-	@media (max-width: 720px) {
-		.main-nav {
-			margin-left: 0.5rem;
-			gap: 0;
+	@media (max-width: 1023px) {
+		header {
+			min-height: 3.5rem;
 		}
 	}
 </style>

@@ -2,24 +2,29 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { SITE_TITLE } from '../consts';
 
 interface Props {
-  title: string;
+  /** 内页标题，会显示为“标题｜站名”。首页不传，只显示站名。 */
+  title?: string;
   description?: string;
+  /** 内容铺满屏幕宽度，由页面自己处理边距。 */
+  bleed?: boolean;
 }
-const { title, description = '' } = Astro.props;
+const { title, description, bleed = false } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <BaseHead title={title} description={description} />
+    <BaseHead title={title ? `${title}｜${SITE_TITLE}` : SITE_TITLE} description={description} />
   </head>
 
   <body>
+    <a class="skip-link" href="#main">跳到正文</a>
     <Header />
 
-    <main class="page-content">
+    <main id="main" class:list={['page-content', { bleed }]} tabindex="-1">
       <slot />
     </main>
 
@@ -40,14 +45,36 @@ const { title, description = '' } = Astro.props;
     flex: 1 0 auto;
     box-sizing: border-box;
     width: 100%;
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 2.5rem 1.5rem;
+  }
+  /* 普通内页有边距；首页的主图要贴到屏幕边缘，所以传 bleed 去掉 */
+  .page-content:not(.bleed) {
+    padding: 6rem var(--gutter);
+  }
+  .page-content:focus {
+    outline: none;
   }
 
-  @media (max-width: 720px) {
-    .page-content {
-      padding: 1.5rem 1rem;
+  /* 键盘用户按 Tab 时才出现 */
+  .skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 10;
+    padding: 0.5rem 1rem;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  @media (max-width: 1023px) {
+    .page-content:not(.bleed) {
+      padding-block: 3rem;
     }
   }
 </style>

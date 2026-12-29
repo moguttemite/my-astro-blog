@@ -1,9 +1,97 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const widths = [640, 960, 1341];
+const srcset = (ext: string) => widths.map((w) => `/hero-${w}.${ext} ${w}w`).join(', ');
+const sizes = '(min-width: 1024px) 55vw, 100vw';
 ---
 
-<PageLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
-	<h1 class="sr-only">{SITE_TITLE}</h1>
-	<!-- 首页内容待定 -->
+<PageLayout bleed>
+	<div class="hero">
+		<div class="intro">
+			<h1 lang="zh-Hant">{SITE_TITLE}</h1>
+			<p>{SITE_DESCRIPTION}</p>
+			<!-- 有经本人确认的公开项目后，在这里放唯一的实心按钮（class="button"） -->
+		</div>
+		<picture>
+			<source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+			<img
+				src="/hero-960.webp"
+				srcset={srcset('webp')}
+				sizes={sizes}
+				width="1341"
+				height="1173"
+				fetchpriority="high"
+				alt="插画：一名虚构的技术人员俯身提起模块化设备的顶层，层间透出琥珀色的光"
+			/>
+		</picture>
+	</div>
 </PageLayout>
+
+<style>
+	.hero {
+		display: grid;
+		grid-template-columns: minmax(0, 45.8fr) minmax(0, 54.2fr);
+	}
+	.intro {
+		padding: 7rem 2rem 3rem var(--gutter);
+	}
+	h1 {
+		font-family: var(--font-name);
+		font-size: 7rem;
+		line-height: 1.1;
+		letter-spacing: 0.02em;
+	}
+	p {
+		margin: 1.5rem 0 0;
+		font-size: 1.625rem;
+		font-weight: 700;
+		line-height: 1.6;
+		text-wrap: balance;
+	}
+	/* 1440px 宽时高 680px，更宽时随屏幕变高，避免裁掉发顶和装置底部 */
+	img {
+		display: block;
+		width: 100%;
+		height: clamp(42.5rem, 47.2vw, 56rem);
+		object-fit: cover;
+		object-position: center 40%;
+		background: var(--surface);
+	}
+
+	/* 宽度不够放下 112px 大字时，按比例缩小 */
+	@media (min-width: 1024px) and (max-width: 1279px) {
+		h1 {
+			font-size: 6rem;
+		}
+		img {
+			height: 36rem;
+		}
+	}
+	@media (max-width: 1023px) {
+		.hero {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.intro {
+			padding: 1rem var(--gutter) 1.5rem;
+		}
+		h1 {
+			font-size: 3.5rem;
+		}
+		p {
+			margin-top: 0.75rem;
+			font-size: 1.125rem;
+		}
+		/* 规范是 2:1，但会裁掉发顶和扶着底座的手。下方还没有作品，所以先显示整张图 */
+		img {
+			height: auto;
+			max-height: 42.5rem;
+		}
+	}
+	@media (max-width: 359px) {
+		h1 {
+			font-size: 3rem;
+		}
+	}
+</style>

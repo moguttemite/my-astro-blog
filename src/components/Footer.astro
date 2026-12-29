@@ -1,20 +1,32 @@
 ---
-const today = new Date();
+import { COPYRIGHT_NAME } from '../consts';
+
+const year = new Date().getFullYear();
 ---
 
 <footer>
-	&copy; {today.getFullYear()} Wang Wei. Built with Astro.
+	<p>&copy; {year} {COPYRIGHT_NAME}</p>
+	<p>
+		首页插画中的人物为虚构角色。字体：<a href="/fonts/chiron-hei-hk-OFL.txt">Chiron Hei HK</a>、<a href="/fonts/noto-sans-sc-OFL.txt">Noto Sans SC</a>（OFL 1.1）
+	</p>
 </footer>
+
 <style>
 	footer {
-		padding: 2em 1em 6em 1em;
-		background: linear-gradient(var(--gray-gradient)) no-repeat;
-		color: rgb(var(--gray));
-		text-align: center;
+		padding: 1.5rem var(--gutter);
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.25rem 2rem;
+		border-top: 1px solid var(--border);
+		color: var(--muted);
+		font-size: 0.9375rem;
+		line-height: 1.6;
 	}
-	:root[data-theme="dark"] footer {
-		background: #3a3c3c;
-		border-top: 1px solid rgba(255, 255, 255, 0.06);
-		color: rgba(255, 255, 255, 0.55);
+	p {
+		margin: 0;
+	}
+	a {
+		color: inherit;
 	}
 </style>
