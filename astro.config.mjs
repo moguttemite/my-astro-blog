@@ -10,15 +10,6 @@ export default defineConfig({
   site: 'https://mogutteru-oui.com',
   integrations: [sitemap()],
 
-  // i18n: 中文(默认无前缀) / 日本語(/ja/*) / English(/en/*)
-  i18n: {
-    locales: ['zh', 'ja', 'en'],
-    defaultLocale: 'zh',
-    routing: {
-      prefixDefaultLocale: false,
-    },
-  },
-
   vite: {
     plugins: [tailwindcss()],
   },
