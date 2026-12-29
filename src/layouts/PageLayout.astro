@@ -8,8 +8,10 @@ interface Props {
   /** 内页标题，会显示为“标题｜站名”。首页不传，只显示站名。 */
   title?: string;
   description?: string;
+  /** 内容铺满屏幕宽度，由页面自己处理边距。 */
+  bleed?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, bleed = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -22,7 +24,7 @@ const { title, description } = Astro.props;
     <a class="skip-link" href="#main">跳到正文</a>
     <Header />
 
-    <main id="main" class="page-content" tabindex="-1">
+    <main id="main" class:list={['page-content', { bleed }]} tabindex="-1">
       <slot />
     </main>
 
@@ -43,9 +45,10 @@ const { title, description } = Astro.props;
     flex: 1 0 auto;
     box-sizing: border-box;
     width: 100%;
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 3rem 1.5rem 4rem;
+  }
+  /* 普通内页有边距；首页的主图要贴到屏幕边缘，所以传 bleed 去掉 */
+  .page-content:not(.bleed) {
+    padding: 6rem var(--gutter);
   }
   .page-content:focus {
     outline: none;
@@ -58,7 +61,6 @@ const { title, description } = Astro.props;
     left: 0.5rem;
     z-index: 10;
     padding: 0.5rem 1rem;
-    border-radius: 2px;
     background: var(--accent);
     color: var(--on-accent);
   }
@@ -70,9 +72,9 @@ const { title, description } = Astro.props;
     overflow: hidden;
   }
 
-  @media (max-width: 720px) {
-    .page-content {
-      padding: 2rem 1rem;
+  @media (max-width: 1023px) {
+    .page-content:not(.bleed) {
+      padding-block: 3rem;
     }
   }
 </style>

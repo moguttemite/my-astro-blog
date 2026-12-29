@@ -1,66 +1,77 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import HeroArt from '../components/HeroArt.astro';
-import OwnerMark from '../components/OwnerMark.astro';
-import { SITE_SUBTITLE, SITE_TAGLINE } from '../consts';
+import HeroScene from '../components/HeroScene.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 ---
 
-<PageLayout>
+<PageLayout bleed>
 	<div class="hero">
-		<div>
-			<h1><OwnerMark /></h1>
-			<p class="subtitle">{SITE_SUBTITLE}</p>
-			<p class="tagline">{SITE_TAGLINE}</p>
+		<div class="intro">
+			<h1 lang="zh-Hant">{SITE_TITLE}</h1>
+			<p>{SITE_DESCRIPTION}</p>
+			<!-- 有经本人确认的公开项目后，在这里放唯一的实心按钮（class="button"） -->
 		</div>
-		<div class="art"><HeroArt /></div>
+		<div class="scene"><HeroScene /></div>
 	</div>
 </PageLayout>
 
 <style>
 	.hero {
 		display: grid;
-		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-		align-items: center;
-		gap: 3rem;
+		grid-template-columns: minmax(0, 45.8fr) minmax(0, 54.2fr);
+	}
+	.intro {
+		padding: 7rem 2rem 3rem var(--gutter);
 	}
 	h1 {
-		max-width: 26rem;
+		font-family: var(--font-name);
+		font-size: 7rem;
+		line-height: 1.1;
+		letter-spacing: 0.02em;
 	}
-	.art {
-		height: 28rem;
-		overflow: hidden;
-	}
-	.subtitle {
-		margin: 1.75rem 0 0;
-		color: var(--muted);
-		font-size: 1rem;
-	}
-	.tagline {
-		margin: 0.5rem 0 0;
+	p {
+		margin: 1.5rem 0 0;
 		font-size: 1.625rem;
 		font-weight: 700;
-		line-height: 1.4;
+		line-height: 1.6;
+		text-wrap: balance;
+	}
+	.scene {
+		height: 42.5rem;
+		background: var(--surface);
 	}
 
-	@media (max-width: 720px) {
+	/* 宽度不够放下 112px 大字时，按比例缩小 */
+	@media (min-width: 1024px) and (max-width: 1279px) {
+		h1 {
+			font-size: 6rem;
+		}
+		.scene {
+			height: 36rem;
+		}
+	}
+	@media (max-width: 1023px) {
 		.hero {
 			grid-template-columns: minmax(0, 1fr);
-			gap: 2rem;
+		}
+		.intro {
+			padding: 1rem var(--gutter) 1.5rem;
 		}
 		h1 {
-			max-width: 20rem;
+			font-size: 3.5rem;
 		}
-		.subtitle {
-			margin-top: 1.25rem;
+		p {
+			margin-top: 0.75rem;
+			font-size: 1.125rem;
 		}
-		.tagline {
-			font-size: 1.375rem;
+		.scene {
+			height: auto;
+			aspect-ratio: 2 / 1;
 		}
-		/* 图片铺满屏幕宽度 */
-		.art {
-			height: 36vh;
-			min-height: 12rem;
-			margin: 0 -1rem;
+	}
+	@media (max-width: 359px) {
+		h1 {
+			font-size: 3rem;
 		}
 	}
 </style>

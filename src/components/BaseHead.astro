@@ -2,7 +2,7 @@
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
-import { SITE_DESCRIPTION, SITE_SUBTITLE, SITE_TITLE } from '../consts';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 interface Props {
 	title: string;
@@ -14,7 +14,7 @@ const { title, description = SITE_DESCRIPTION } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // 分享图必须是绝对网址。图片内容改变时请换文件名，否则聊天软件会继续显示旧缓存。
 const ogImage = new URL('/og.png', Astro.site);
-const ogImageAlt = `${SITE_TITLE}，${SITE_SUBTITLE}`;
+const ogImageAlt = `${SITE_TITLE}。${SITE_DESCRIPTION}`;
 ---
 <!-- Global Metadata -->
 <meta charset="utf-8" />
@@ -23,7 +23,10 @@ const ogImageAlt = `${SITE_TITLE}，${SITE_SUBTITLE}`;
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <meta name="generator" content={Astro.generator} />
-<meta name="theme-color" content="#1b1e22" />
+<meta name="theme-color" content="#101d26" />
+
+<!-- 站名字体，避免首屏大字闪动 -->
+<link rel="preload" href="/fonts/chiron-hei-hk-700.woff2" as="font" type="font/woff2" crossorigin />
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />

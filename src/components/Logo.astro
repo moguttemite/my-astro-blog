@@ -1,25 +1,21 @@
 ---
-import LogoMark from './LogoMark.astro';
 import { SITE_TITLE } from '../consts';
 
 interface Props { href?: string; }
 const { href = '/' } = Astro.props;
 ---
-<a href={href} class="logo">
-	<LogoMark />
-	<span>{SITE_TITLE}</span>
-</a>
+<a href={href} class="logo" lang="zh-Hant">{SITE_TITLE}</a>
 
 <style>
 	.logo {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
 		min-height: 44px;
 		color: var(--text);
+		font-family: var(--font-name);
 		font-size: 1.25rem;
 		font-weight: 700;
-		line-height: 1;
+		letter-spacing: 0.02em;
 		white-space: nowrap;
 		text-decoration: none;
 	}
