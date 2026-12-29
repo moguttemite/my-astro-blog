@@ -52,7 +52,17 @@ const htmlLang = localeToLang[currentLocale] ?? 'zh-CN';
 </html>
 
 <style>
+  /* 内容很少时，页脚仍贴在窗口底部 */
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
   .page-content {
+    flex: 1 0 auto;
+    box-sizing: border-box;
     width: 100%;
     max-width: 1040px;
     margin: 0 auto;

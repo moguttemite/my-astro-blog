@@ -49,28 +49,4 @@ body {
 	}
 }
 
-/* ------------------------------
-   Typography patches (Markdown)
-   ------------------------------ */
-
-/* 1. 代码块整体：允许换行，避免横向滚动 */
-.prose pre {
-	white-space: pre-wrap;      /* 保留格式，但允许换行 */
-	word-break: break-word;     /* 长字符串强制断行 */
-	overflow-x: auto;           /* 极端情况仍可滚动 */
-}
-
-/* 2. 行内 / 块内 code：同样允许断行 */
-.prose code {
-	white-space: pre-wrap;
-	word-break: break-word;
-}
-
-/* 3. 防止 typography 给 pre 设置 max-width 导致错觉 */
-.prose pre code {
-	display: block;
-}
-
-
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";

@@ -1,10 +1,9 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+import AboutContent from '../components/AboutContent.astro';
+import { SITE_TITLE } from '../consts';
 ---
 
-<PageLayout
-	title="About Me"
-	description="About page"
->
-	<!-- Content will be added here -->
+<PageLayout title={`关于我 | ${SITE_TITLE}`} description="关于我">
+	<AboutContent locale="zh" />
 </PageLayout>
