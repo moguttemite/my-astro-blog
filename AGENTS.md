@@ -8,8 +8,8 @@ Modifying the AGENTS.md file is strictly prohibited.
 - **Name**: my-astro-blog  
 - **Framework**: Astro (Static Site Generator)  
 - **Package Manager**: pnpm  
-- **Purpose**: Personal blog site with Markdown-based articles and automated deployment.  
-- The codebase is intended to be built and deployed via GitHub Actions.  
+- **Purpose**: Personal showcase site (static, Chinese only). It is no longer a blog.  
+- Cloudflare Pages builds and deploys the site: `main` goes to production, and every other branch gets a public preview.  
 - This file is meant to complement README.md by providing precise build, development, test, and style instructions.  
 AGENTS.md is a machine-focused project descriptor that AI agents should read before performing any work.:contentReference[oaicite:1]{index=1}
 
@@ -50,69 +50,20 @@ pnpm preview
 
 ### Code Structure
 Use this outline when referencing files:
-```bash
+```txt
 my-astro-blog
+├── public/          # 静态资源（favicon、字体）
+└── src/
+    ├── components/  # 页头、页脚、Logo、<head>
+    ├── layouts/     # 页面布局
+    ├── pages/       # 页面：index、about、404
+    ├── styles/      # 全局样式
+    └── consts.ts    # 网站标题和描述
 ```
 
-## Regarding the upload structure of articles
-### 方式1：纯文本短文（无图片）
-适用于：
-- 无图片内容
-- 短文 / 日志 / 记录类文章
-
-- 目录结构
-```txt
-src/content/blog/2026-01-21-short-note.md
-```
-
-说明
-
-- 单文件即为一篇文章
-- 适合轻量、快速发布的内容
-- 如后续需要加入图片，应升级为「方式2」
-
-### 方式2：单篇文章（含配图/资源）
-适用于：  
-- 一篇完整文章  
-- 需要携带图片资源  
-
-目录结构
-```txt
-src/content/blog/文章-slug/
-├── index.md
-└── 图片资源.jpg
-```
-
-说明
-- 一个文件夹表示一篇文章
-- index.md 为该文章的唯一入口
-- 图片资源与文章放在同一目录
-- Markdown 中使用相对路径引用图片
-
-### 方式3：系列文章 / 教程结构
-适用于：
--教程类内容
--多章节、可独立阅读的文章集合
-
-目录结构
-```txt
-src/content/blog/系列名称/
-├── 01-章节一/
-│   ├── index.md
-│   └── cover.png
-├── 02-章节二/
-│   ├── index.md
-│   └── step.png
-├── 03-章节三/
-│   ├── index.md
-│   └── diagram.png
-```
-
-说明
-- 每个章节目录都是一个独立文章
-- 每个章节必须包含 index.md
-- 章节之间在结构上彼此独立
-- 首页可按时间轴展示各章节文章
+## 内容公开规则
+- 本仓库是公开的，每个分支都会生成公开的预览网站
+- 个人信息、简历、设备清单等内容，未经本人确认，不允许推送到任何分支
 
 ## 关于ダーク模式
 - Card 永远比 Body 亮一点点
@@ -122,7 +73,7 @@ src/content/blog/系列名称/
 
 - The commands I provide often mix Chinese, Japanese, and English. When encountering such multilingual instructions, you must fully understand them in detail before executing.
 -You must organize the code according to the folder structure, and if you need to add any new folders, you must ask me first.
-- The website must support Chinese, Japanese, and English. 
+- 网站只提供中文，不做多语言
 - 网站采用astro框架，你的代码实现必须符合astro的最佳实践
 - 网站使用pnpm来管理项目，你必须也使用pnpm来管理这个web项目
 - 不允许随意生成 .md 文档
@@ -130,4 +81,3 @@ src/content/blog/系列名称/
 - 实现的页面必须符合响应式
 - 实现的页面必须符合浏览器dark模式
 - 这个平台是一个 Single Source of Truth
-- 平台所发布的文章都会在部署 consts.ts 文件所定义的平台常量里面PUBLISH_PLATFORMS
