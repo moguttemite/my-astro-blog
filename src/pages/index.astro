@@ -1,9 +1,86 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { SITE_SUBTITLE, SITE_TAGLINE } from '../consts';
+
+const siteNotes = [
+	{ label: '条件', text: '一个人维护，更新不频繁。' },
+	{ label: '取舍', text: '用静态页面，不再放文章。' },
+	{ label: '目标', text: '很久不更新，也完整可读。' },
+];
 ---
 
-<PageLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
-	<h1 class="sr-only">{SITE_TITLE}</h1>
-	<!-- 首页内容待定 -->
+<PageLayout>
+	<div class="hero">
+		<div>
+			<div class="surface-line"></div>
+			<p class="subtitle">{SITE_SUBTITLE}</p>
+			<h1>{SITE_TAGLINE.map((line) => <span class="line">{line}</span>)}</h1>
+		</div>
+
+		<section class="card notes" aria-labelledby="site-notes">
+			<h2 id="site-notes">从这座网站开始</h2>
+			<dl>
+				{siteNotes.map(({ label, text }) => (
+					<div class="note">
+						<dt>{label}</dt>
+						<dd>{text}</dd>
+					</div>
+				))}
+			</dl>
+		</section>
+	</div>
 </PageLayout>
+
+<style>
+	.hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		align-items: center;
+		gap: 4rem;
+	}
+	.subtitle {
+		margin: 1.5rem 0 0.75rem;
+		color: var(--accent);
+		font-size: 1rem;
+		font-weight: 600;
+		line-height: 1.6;
+	}
+	.line {
+		display: block;
+	}
+	.notes {
+		padding: 1.75rem 2rem;
+	}
+	.notes h2 {
+		margin-bottom: 1rem;
+	}
+	.note {
+		display: flex;
+		gap: 1.25rem;
+		padding: 0.875rem 0;
+		border-top: 1px solid var(--border);
+	}
+	.note:last-child {
+		padding-bottom: 0;
+	}
+	dt {
+		flex: none;
+		color: var(--accent);
+		font-weight: 600;
+	}
+	dd {
+		margin: 0;
+	}
+
+	@media (max-width: 900px) {
+		.hero {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 2.5rem;
+		}
+	}
+	@media (max-width: 720px) {
+		.notes {
+			padding: 1.25rem;
+		}
+	}
+</style>

@@ -1,52 +1,140 @@
+@import "tailwindcss";
+
+/* 语义颜色。组件只使用这些变量，不写死色值；深浅两套随系统切换。 */
 :root {
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
+	color-scheme: light;
+	--bg: #f3f6f5;
+	--card: #ffffff;
+	--chrome: #e3ebea; /* 页头、页脚 */
+	--text: #16292b;
+	--muted: #4c6163;
+	--accent: #0b6870; /* 链接、按钮、焦点 */
+	--on-accent: #ffffff;
+	--point: #b84a14; /* 只用于图形里的橙色点，不用于文字 */
+	--border: #c5d2d1; /* 装饰边框 */
+	--control-border: #6f8587; /* 控件边框、页头页脚分隔线 */
+
+	/* 中文字体放在 system-ui 前面：日文系统的 system-ui 会让中文显示成日文字形 */
+	--font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif;
 }
-@font-face {
-	font-family: "Atkinson";
-	src: url("/fonts/atkinson-regular.woff") format("woff");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
+@media (prefers-color-scheme: dark) {
+	:root {
+		color-scheme: dark;
+		--bg: #0f1c1f;
+		--card: #18292d;
+		--chrome: #22373c;
+		--text: #e3eceb;
+		--muted: #a3b6b7;
+		--accent: #5fc6c4;
+		--on-accent: #0f1c1f;
+		--point: #ff9a5c;
+		--border: #365056;
+		--control-border: #769195;
+	}
 }
-@font-face {
-	font-family: "Atkinson";
-	src: url("/fonts/atkinson-bold.woff") format("woff");
-	font-weight: 700;
-	font-style: normal;
-	font-display: swap;
+
+/* 让 Tailwind 工具类（如 bg-card、text-muted）使用同一套颜色 */
+@theme inline {
+	--color-bg: var(--bg);
+	--color-card: var(--card);
+	--color-chrome: var(--chrome);
+	--color-text: var(--text);
+	--color-muted: var(--muted);
+	--color-accent: var(--accent);
+	--color-on-accent: var(--on-accent);
+	--color-point: var(--point);
+	--color-border: var(--border);
+	--color-control-border: var(--control-border);
 }
+
 body {
-	font-family: "Atkinson", sans-serif;
 	margin: 0;
-	padding: 0;
-
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
-
-	text-align: left;
-	
-	word-wrap: break-word;
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--font-body);
+	font-size: 1.125rem;
+	line-height: 1.75;
+	font-variant-numeric: tabular-nums;
 	overflow-wrap: break-word;
-	color: rgb(var(--gray-dark));
-	font-size: 20px;
-	line-height: 1.7;
 }
-:root[data-theme="dark"] body {
-	background: #1d2020;   /* Qiita / GitHub 系暗色背景 */
-	color: #efefef;        /* 主文本颜色 */
+
+h1 {
+	font-size: 3.125rem;
+	line-height: 1.22;
+	font-weight: 700;
+}
+h2 {
+	font-size: 1.625rem;
+	line-height: 1.4;
+	font-weight: 700;
+}
+
+a {
+	color: var(--accent);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}
+
+/* 水面线：标题上方的短横线 */
+.surface-line {
+	width: 4rem;
+	height: 3px;
+	border-radius: 2px;
+	background: var(--accent);
+}
+
+.card {
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+}
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0 1.25rem;
+	border-radius: 8px;
+	background: var(--accent);
+	color: var(--on-accent);
+	font-size: 1rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+.button:hover {
+	text-decoration: underline;
 }
 
 @media (max-width: 720px) {
 	body {
-		font-size: 18px;
+		font-size: 1.0625rem;
 	}
-	main {
-		padding: 1em;
+	h1 {
+		font-size: 2.125rem;
+	}
+	h2 {
+		font-size: 1.375rem;
 	}
 }
 
-@import "tailwindcss";
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* 强制颜色模式会去掉背景色，水面线改用系统文字色 */
+@media (forced-colors: active) {
+	.surface-line {
+		background: CanvasText;
+	}
+}

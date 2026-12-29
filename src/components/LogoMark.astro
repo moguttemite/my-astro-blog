@@ -1,0 +1,22 @@
+---
+// 图形标：横线是水面，支线是下潜轨迹，橙点是定位点。站名由旁边的文字提供，所以对读屏软件隐藏。
+interface Props { size?: number; }
+const { size = 32 } = Astro.props;
+---
+<svg class="mark" width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+	<path class="line" d="M5 9H27M10 9V16A6 6 0 0 0 16 22H21" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+	<circle class="point" cx="23" cy="22" r="4.4" />
+</svg>
+
+<style>
+	.mark {
+		display: block;
+		flex: none;
+	}
+	.line {
+		stroke: currentColor;
+	}
+	.point {
+		fill: var(--point);
+	}
+</style>

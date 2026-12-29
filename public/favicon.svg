@@ -1,2 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
-<svg width="800px" height="800px" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 2h1V0H1.5A1.5 1.5 0 000 1.5V3h2V2zM5 2h3V0H5v2zM13 2h-3V0h3v2zM0 5v3h2V5H0zM0 10v3h2v-3H0zM18 5h-2v3h2V5zM5 18h3v-2H5v2zM0 17a1 1 0 001 1h2v-2H2v-1H0v2zM16 3V2h-1V0h1.5A1.5 1.5 0 0118 1.5V3h-2z" fill="#5C5F62"/><path d="M10.814 14H5.5A1.5 1.5 0 014 12.5v-7A1.5 1.5 0 015.5 4h7A1.5 1.5 0 0114 5.5v5.314l5.512 2.506a.832.832 0 01.028 1.501l-2.898 1.45a.832.832 0 00-.372.371l-1.449 2.898a.832.832 0 01-1.501-.028L10.814 14zm-.909-2l-.828-1.821c-.318-.7.402-1.42 1.102-1.102L12 9.905V6H6v6h3.905z" fill="#5C5F62"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- 16px 用单独对齐像素的版本，更大的尺寸用标准图标 -->
+  <style>#small{display:none}@media (max-width:20px){#large{display:none}#small{display:inline}}</style>
+  <svg id="large" width="100%" height="100%" viewBox="0 0 32 32">
+    <rect x=".5" y=".5" width="31" height="31" rx="6" fill="#0F1C1F" stroke="#5FC6C4"/>
+    <path d="M5 9H27M10 9V16A6 6 0 0 0 16 22H21" fill="none" stroke="#E3ECEB" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="23" cy="22" r="4.4" fill="#FF9A5C"/>
+  </svg>
+  <svg id="small" width="100%" height="100%" viewBox="0 0 16 16">
+    <rect x=".5" y=".5" width="15" height="15" rx="3" fill="#0F1C1F" stroke="#5FC6C4"/>
+    <path d="M3 5H13M5 5V8A3 3 0 0 0 8 11H9" fill="none" stroke="#E3ECEB" stroke-width="2"/>
+    <circle cx="11" cy="11" r="2.5" fill="#FF9A5C"/>
+  </svg>
+</svg>
