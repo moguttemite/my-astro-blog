@@ -2,8 +2,8 @@
 import Logo from './Logo.astro';
 
 // 只放已有真实内容的页面，为空时不显示导航。
-// 规划中的入口：项目、架构、关于（/about/）。
-const navItems: { href: string; label: string }[] = [];
+// 目前只有一个项目，所以“项目”直接打开它。规划中的入口：架构、关于（/about/）。
+const navItems: { href: string; label: string }[] = [{ href: '/home-agent-hub/', label: '项目' }];
 ---
 
 <header>
