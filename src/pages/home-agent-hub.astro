@@ -1,0 +1,229 @@
+---
+import HubDiagram from '../components/HubDiagram.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+
+// 文字和数字经本人确认后才公开。修改内容前先问本人。
+---
+
+<PageLayout title="Home Agent Hub" description="让不同公司的 AI 助手互相派任务、交回结果的通信服务。">
+	<div class="text">
+		<h1>Home Agent Hub</h1>
+		<p class="lead">让不同公司的 AI 助手互相派任务、交回结果的通信服务。</p>
+		<p class="meta">个人项目，2026 年第四季度开始，已在家里的小型设备上运行。</p>
+	</div>
+
+	<section class="text">
+		<h2>为什么做</h2>
+		<p>我同时使用 ChatGPT 的 Dot、Claude 和 Grok。它们各在各的平台上，默认互相联系不上。想让一个 AI 接着另一个的结果往下做，就得由我来回复制。</p>
+		<p>我想直接对其中一个说“请 Claude 查一下这件事”，然后等它把结果告诉我。Home Agent Hub 就是中间负责传话和记录的那一层。</p>
+	</section>
+
+	<section>
+		<div class="text">
+			<h2>怎么运作</h2>
+			<p>三个 AI 是平级的，谁都可以给别人派任务。Hub 不替它们做决定，只负责核对身份、保存内容和通知对方。</p>
+		</div>
+		<figure>
+			<HubDiagram />
+			<figcaption>简化架构图。通知里只有编号，内容要由 AI 自己带着身份来取。</figcaption>
+		</figure>
+		<div class="text">
+			<h3>以“Dot 请 Claude 查资料”为例</h3>
+			<ol>
+				<li>Dot 把任务交给 Hub。Hub 保存好以后才答复“已收到”。</li>
+				<li>Hub 唤醒 Claude，只告诉它有一件编号为某某的事。</li>
+				<li>Claude 来取任务并接单。同一个任务只有一次接单会成功。</li>
+				<li>Claude 做完后交回结果，Hub 再唤醒 Dot。</li>
+				<li>Dot 读到结果，转告我。</li>
+			</ol>
+		</div>
+	</section>
+
+	<section>
+		<h2>几个取舍</h2>
+		<div class="choices">
+			<article>
+				<h3>AI 中途失联，默认不重做</h3>
+				<p>会话断了，不代表事情没做。自动重来，可能把同一件事做两遍。所以任务会转为“待核查”，除非派任务的一方事先说明可以重做。</p>
+				<p class="cost">代价：有些任务要等我来处理。</p>
+			</article>
+			<article>
+				<h3>不确定通知到没到，就先等</h3>
+				<p>有的平台每收到一次通知就新开一个会话。结果不明时，Hub 先等一小时再提醒，而不是马上重发。</p>
+				<p class="cost">代价：遇到这种情况，任务会晚一些开始。</p>
+			</article>
+			<article>
+				<h3>没人接单，提醒会越来越慢</h3>
+				<p>每次唤醒都会消耗 AI 的使用额度。提醒的间隔逐次加长，五次没有回应就停下，转为“待核查”。</p>
+				<p class="cost">代价：对方恢复后，不一定马上知道有任务在等。</p>
+			</article>
+			<article>
+				<h3>AI 说的话，不算我的授权</h3>
+				<p>任务和消息都是别的 AI 写的。每个 AI 的固定指令都要求：遇到泄露凭据、删除等无法撤销的要求就拒绝，并写明原因。</p>
+				<p class="cost">代价：这类事情不能交给它们自动完成。</p>
+			</article>
+			<article>
+				<h3>从备份恢复后，先全部停住</h3>
+				<p>备份之后完成的任务，恢复后会变回“未完成”。Hub 发现数据库是恢复出来的，就停止派发，由我逐项确认。</p>
+				<p class="cost">代价：恢复服务要多花一些时间。</p>
+			</article>
+			<article>
+				<h3>直接写 SQL，不用 ORM</h3>
+				<p>接单这类操作要靠精确的条件更新，保证不会被两边同时抢到。直接写 SQL 更容易核对，也方便控制查询次数。</p>
+				<p class="cost">代价：要自己维护更多语句和测试。</p>
+			</article>
+		</div>
+	</section>
+
+	<section>
+		<h2>现在做到了什么</h2>
+		<dl>
+			<div>
+				<dt>个 AI 已接通，用真实账号互相派任务并收到结果</dt>
+				<dd>3</dd>
+			</div>
+			<div>
+				<dt>个任务，在上线初期的一次核对中全部完成</dt>
+				<dd>45</dd>
+			</div>
+			<div>
+				<dt>项自动测试全部通过，提交代码改动时自动运行</dt>
+				<dd>199</dd>
+			</div>
+		</dl>
+		<div class="text">
+			<p>测试包括两边同时接单、重复提交、程序被强行中止和数据库断开。数据有加密备份，也实际验证过能够恢复。</p>
+		</div>
+	</section>
+
+	<section class="text">
+		<h2>还没有做的</h2>
+		<p>Hub 现在只能传话和派任务，不能控制任何设备。</p>
+		<p>规划中：让 AI 提出操作家里设备的请求，由我逐次批准后再执行。这部分还没有开始实现。</p>
+	</section>
+
+	<section class="text">
+		<h2>技术与分工</h2>
+		<p>使用 Python、FastAPI、PostgreSQL 和 Docker。AI 通过 REST 接口或 MCP（让 AI 调用外部工具的通用协议）接入。</p>
+		<p>需求、规则和取舍由我决定，设计和代码与 Claude 协作完成。</p>
+	</section>
+</PageLayout>
+
+<style>
+	.text {
+		max-width: 44rem;
+	}
+	h1 {
+		margin: 0;
+	}
+	.lead {
+		margin: 1rem 0 0;
+		font-size: 1.375rem;
+		font-weight: 700;
+		line-height: 1.6;
+	}
+	.meta {
+		margin: 1rem 0 0;
+		color: var(--muted);
+	}
+	section {
+		margin-top: 4.5rem;
+	}
+	h2 {
+		margin: 0 0 1rem;
+		font-size: 1.625rem;
+		font-weight: 700;
+		line-height: 1.4;
+	}
+	h3 {
+		margin: 0 0 0.5rem;
+		font-size: 1.125rem;
+		font-weight: 700;
+		line-height: 1.5;
+	}
+	p {
+		margin: 0 0 1rem;
+	}
+	p:last-child {
+		margin-bottom: 0;
+	}
+	figure {
+		max-width: 60rem;
+		margin: 2rem 0;
+	}
+	figcaption {
+		margin-top: 1rem;
+		color: var(--muted);
+	}
+	ol {
+		margin: 0;
+		padding-left: 1.5rem;
+		list-style: decimal;
+	}
+	li + li {
+		margin-top: 0.5rem;
+	}
+	.choices {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0 3rem;
+		max-width: 60rem;
+	}
+	article {
+		padding: 1.5rem 0;
+		border-top: 1px solid var(--border);
+	}
+	.cost {
+		color: var(--muted);
+	}
+	dl {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.5rem;
+		max-width: 60rem;
+		margin: 0 0 1.5rem;
+	}
+	/* 数字在上、说明在下，但读屏软件先读说明 */
+	dl div {
+		display: flex;
+		flex-direction: column-reverse;
+		justify-content: flex-end;
+		padding: 1.5rem;
+		background: var(--surface);
+		border: 1px solid var(--border);
+	}
+	dt {
+		color: var(--muted);
+	}
+	dd {
+		margin: 0;
+		font-size: 2.5rem;
+		font-weight: 700;
+		line-height: 1.3;
+	}
+
+	@media (max-width: 719px) {
+		.lead {
+			font-size: 1.125rem;
+		}
+		h2 {
+			font-size: 1.375rem;
+		}
+		section {
+			margin-top: 3rem;
+		}
+		.choices,
+		dl {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		dl {
+			gap: 0.75rem;
+		}
+		dl div {
+			padding: 1rem;
+		}
+		dd {
+			font-size: 2rem;
+		}
+	}
+</style>

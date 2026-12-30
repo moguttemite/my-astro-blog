@@ -1,0 +1,100 @@
+---
+// Home Agent Hub 的简化架构图。手机上文字会太小，所以另画一张竖排的，用 CSS 只显示其中一张。
+// 只画公开的逻辑结构，不要加入地址、端口、设备型号等信息。
+---
+
+<svg class="wide" viewBox="0 0 960 380" role="img" aria-label="架构图。Dot、Claude、Grok 通过接口派任务、取件和交回结果，接口把内容存进数据库。通知程序从数据库找出要通知的事，唤醒对应的 AI，通知里只有编号，没有内容。">
+<defs>
+<marker id="wa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="var(--muted)"/></marker>
+<marker id="wb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker>
+</defs>
+<rect x="1" y="1" width="238" height="378" fill="none" stroke="var(--border)"/>
+<text x="17" y="29" font-size="15" fill="var(--muted)">三个平级的 AI</text>
+<rect x="25" y="50" width="190" height="86" fill="var(--surface)" stroke="var(--border)"/>
+<text x="120.0" y="90.0" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)">Dot</text>
+<text x="120.0" y="113.0" text-anchor="middle" font-size="14" fill="var(--muted)">ChatGPT</text>
+<rect x="25" y="154" width="190" height="86" fill="var(--surface)" stroke="var(--border)"/>
+<text x="120.0" y="194.0" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)">Claude</text>
+<text x="120.0" y="217.0" text-anchor="middle" font-size="14" fill="var(--muted)">Anthropic</text>
+<rect x="25" y="258" width="190" height="86" fill="var(--surface)" stroke="var(--border)"/>
+<text x="120.0" y="298.0" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)">Grok</text>
+<text x="120.0" y="321.0" text-anchor="middle" font-size="14" fill="var(--muted)">xAI</text>
+<rect x="470" y="1" width="489" height="378" fill="none" stroke="var(--border)"/>
+<text x="486" y="29" font-size="15" fill="var(--muted)">Home Agent Hub</text>
+<rect x="494" y="60" width="190" height="90" fill="var(--surface)" stroke="var(--border)"/>
+<text x="589.0" y="102.0" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)">接口</text>
+<text x="589.0" y="125.0" text-anchor="middle" font-size="14" fill="var(--muted)">核对身份，收发内容</text>
+<rect x="494" y="254" width="190" height="90" fill="var(--surface)" stroke="var(--border)"/>
+<text x="589.0" y="296.0" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)">通知程序</text>
+<text x="589.0" y="319.0" text-anchor="middle" font-size="14" fill="var(--muted)">唤醒、提醒、查漏</text>
+<rect x="765" y="157" width="170" height="90" fill="var(--surface)" stroke="var(--border)"/>
+<text x="850.0" y="199.0" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)">数据库</text>
+<text x="850.0" y="222.0" text-anchor="middle" font-size="14" fill="var(--muted)">消息、任务、记录</text>
+<path d="M241 105H492" fill="none" stroke="var(--muted)" stroke-width="2" marker-end="url(#wa)" marker-start="url(#wa)"/>
+<text x="355" y="92" text-anchor="middle" font-size="15" fill="var(--text)">派任务、取件、交回结果</text>
+<path d="M492 299H242" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#wb)"/>
+<text x="355" y="286" text-anchor="middle" font-size="15" fill="var(--accent)">唤醒：只带编号</text>
+<path d="M686 105H850V155" fill="none" stroke="var(--muted)" stroke-width="2" marker-end="url(#wa)" marker-start="url(#wa)"/>
+<text x="768" y="92" text-anchor="middle" font-size="15" fill="var(--text)">先保存，再答复</text>
+<path d="M686 299H850V249" fill="none" stroke="var(--muted)" stroke-width="2" marker-end="url(#wa)" marker-start="url(#wa)"/>
+<text x="768" y="325" text-anchor="middle" font-size="15" fill="var(--text)">找出要通知的事</text>
+</svg>
+<svg class="narrow" viewBox="0 0 340 520" role="img" aria-label="架构图。Dot、Claude、Grok 通过接口派任务、取件和交回结果，接口把内容存进数据库。通知程序从数据库找出要通知的事，唤醒对应的 AI，通知里只有编号，没有内容。">
+<defs>
+<marker id="na" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="var(--muted)"/></marker>
+<marker id="nb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker>
+</defs>
+<rect x="1" y="1" width="338" height="112" fill="none" stroke="var(--border)"/>
+<text x="17" y="29" font-size="15" fill="var(--muted)">三个平级的 AI</text>
+<rect x="13" y="44" width="98" height="54" fill="var(--surface)" stroke="var(--border)"/>
+<text x="62.0" y="77.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Dot</text>
+<rect x="121" y="44" width="98" height="54" fill="var(--surface)" stroke="var(--border)"/>
+<text x="170.0" y="77.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Claude</text>
+<rect x="229" y="44" width="98" height="54" fill="var(--surface)" stroke="var(--border)"/>
+<text x="278.0" y="77.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Grok</text>
+<path d="M86 115V242" fill="none" stroke="var(--muted)" stroke-width="2" marker-end="url(#na)" marker-start="url(#na)"/>
+<text x="98" y="166" text-anchor="start" font-size="14" fill="var(--text)">派任务、取件、</text>
+<text x="98" y="186" text-anchor="start" font-size="14" fill="var(--text)">交回结果</text>
+<path d="M254 242V115" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#nb)"/>
+<text x="266" y="166" text-anchor="start" font-size="14" fill="var(--accent)">唤醒：</text>
+<text x="266" y="186" text-anchor="start" font-size="14" fill="var(--accent)">只带编号</text>
+<rect x="1" y="204" width="338" height="315" fill="none" stroke="var(--border)"/>
+<text x="17" y="232" font-size="15" fill="var(--muted)"></text>
+<rect x="13" y="244" width="146" height="76" fill="var(--surface)" stroke="var(--border)"/>
+<text x="86.0" y="279.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">接口</text>
+<text x="86.0" y="302.0" text-anchor="middle" font-size="13" fill="var(--muted)">核对身份</text>
+<rect x="181" y="244" width="146" height="76" fill="var(--surface)" stroke="var(--border)"/>
+<text x="254.0" y="279.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">通知程序</text>
+<text x="254.0" y="302.0" text-anchor="middle" font-size="13" fill="var(--muted)">提醒、查漏</text>
+<path d="M86 322V426" fill="none" stroke="var(--muted)" stroke-width="2" marker-end="url(#na)" marker-start="url(#na)"/>
+<text x="98" y="368" text-anchor="start" font-size="14" fill="var(--text)">先保存，</text>
+<text x="98" y="388" text-anchor="start" font-size="14" fill="var(--text)">再答复</text>
+<path d="M254 322V426" fill="none" stroke="var(--muted)" stroke-width="2" marker-end="url(#na)" marker-start="url(#na)"/>
+<text x="244" y="368" text-anchor="end" font-size="14" fill="var(--text)">找出要</text>
+<text x="244" y="388" text-anchor="end" font-size="14" fill="var(--text)">通知的事</text>
+<rect x="13" y="428" width="314" height="72" fill="var(--surface)" stroke="var(--border)"/>
+<text x="170.0" y="461.0" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">数据库</text>
+<text x="170.0" y="484.0" text-anchor="middle" font-size="13" fill="var(--muted)">消息、任务、记录</text>
+<text x="170" y="230" text-anchor="middle" font-size="14" fill="var(--muted)">Home Agent Hub</text>
+</svg>
+
+<style>
+	svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		font-family: inherit;
+	}
+	.narrow {
+		display: none;
+		max-width: 26rem;
+	}
+	@media (max-width: 719px) {
+		.wide {
+			display: none;
+		}
+		.narrow {
+			display: block;
+		}
+	}
+</style>
